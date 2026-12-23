@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.16)
+project(3DSpaceMouseLinux LANGUAGES CXX)
+include(CTest)
+add_subdirectory(driver)
+add_subdirectory(testprogram)
+add_subdirectory(skrivebord)
+include(packaging/deb.cmake)

@@ -1,0 +1,5 @@
+/build/
+/skrivebord/SpaceMouse.desktop
+__pycache__/
+/konfigurasjon/buttons-*.local.json
+/konfigurasjon/settings-*.local.json

@@ -1,0 +1,31 @@
+# Keep the same relative layout as a local build for monitor.py.
+set(app_dir lib/spacemouse3d)
+install(TARGETS monitor LIBRARY DESTINATION ${app_dir}/build/skrivebord)
+install(TARGETS spacemouse-test RUNTIME DESTINATION bin)
+install(FILES onshape/bridge.py DESTINATION ${app_dir}/onshape)
+install(FILES onshape/brave/manifest.json onshape/brave/platform.js onshape/brave/buttons.js DESTINATION ${app_dir}/onshape/brave)
+install(FILES packaging/70-spacemouse.rules DESTINATION lib/udev/rules.d)
+install(FILES skrivebord/assistance.py skrivebord/settings_dialog.py skrivebord/button_map.py skrivebord/button_dialog.py skrivebord/onshape_setup.py skrivebord/monitor.py skrivebord/mus.svg DESTINATION ${app_dir}/skrivebord)
+install(FILES konfigurasjon/standard.conf DESTINATION ${app_dir}/konfigurasjon)
+install(FILES packaging/SpaceMouse.desktop DESTINATION share/applications)
+add_custom_command(OUTPUT ${CMAKE_BINARY_DIR}/INSTALL.html
+    COMMAND /usr/bin/python3 -B ${CMAKE_SOURCE_DIR}/packaging/guide.py ${CMAKE_BINARY_DIR}/INSTALL.html
+    DEPENDS INSTALL.md LICENSE packaging/guide.py docs/spacemouse-pro-top.jpg docs/spacemouse-pro-base.jpg
+    VERBATIM)
+add_custom_target(guide ALL DEPENDS ${CMAKE_BINARY_DIR}/INSTALL.html)
+install(FILES README.md INSTALL.md LICENSE ${CMAKE_BINARY_DIR}/INSTALL.html DESTINATION share/doc/spacemouse3d)
+install(FILES LICENSE DESTINATION share/doc/3d-spacemouse-linux RENAME copyright)
+install(FILES docs/spacemouse-pro-top.jpg docs/spacemouse-pro-base.jpg DESTINATION share/doc/spacemouse3d/docs)
+
+set(CPACK_GENERATOR DEB)
+set(CPACK_PACKAGE_NAME 3d-spacemouse-linux)
+set(CPACK_PACKAGE_VERSION 1.0)
+set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "3D Space Mouse Linux - driver, monitor and Onshape support")
+set(CPACK_DEBIAN_PACKAGE_MAINTAINER "Hans Leirvik")
+set(CPACK_DEBIAN_PACKAGE_SECTION utils)
+set(CPACK_DEBIAN_FILE_NAME DEB-DEFAULT)
+set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)
+set(CPACK_DEBIAN_PACKAGE_DEPENDS "python3, python3-gi, python3-gi-cairo, gir1.2-gtk-3.0, librsvg2-common, gir1.2-soup-3.0, gir1.2-secret-1, glib-networking, python3-numpy, openssl, systemd, udev")
+set(CPACK_PACKAGING_INSTALL_PREFIX /usr)
+set(CPACK_STRIP_FILES ON)
+include(CPack)

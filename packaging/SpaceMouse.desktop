@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=3D Space Mouse Monitor
+Comment=Monitor SpaceMouse Pro axes and buttons
+Exec=/usr/bin/python3 /usr/lib/spacemouse3d/skrivebord/monitor.py
+Icon=/usr/lib/spacemouse3d/skrivebord/mus.svg
+Terminal=false
+Categories=Utility;

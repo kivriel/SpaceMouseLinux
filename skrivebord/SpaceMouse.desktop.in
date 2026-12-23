@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=3D Space Mouse Monitor
+Comment=Monitor SpaceMouse Pro axes and buttons
+Exec=/usr/bin/python3 "@CMAKE_CURRENT_SOURCE_DIR@/monitor.py"
+Icon=@CMAKE_CURRENT_SOURCE_DIR@/mus.svg
+Terminal=false
+Categories=Utility;

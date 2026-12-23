@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "3D Space Mouse for Onshape",
+  "version": "1.0",
+  "description": "Enable SpaceMouse navigation and assigned shortcuts in the active Onshape document.",
+  "content_scripts": [{
+    "matches": ["https://cad.onshape.com/*"],
+    "js": ["platform.js", "buttons.js"],
+    "run_at": "document_start",
+    "world": "MAIN"
+  }]
+}
